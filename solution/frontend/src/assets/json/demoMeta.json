@@ -1,0 +1,12 @@
+{
+  "species_id": 1,
+  "species": "Homo sapiens",
+  "assembly": "GRCh38.p14",
+  "ensembl_release": 116,
+  "gene_count": 12795,
+  "chromosome_counts": {
+    "1": 7108,
+    "2": 5687
+  },
+  "data_type": "Ensembl release 116 gene annotation"
+}

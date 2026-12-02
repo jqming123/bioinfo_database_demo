@@ -1,0 +1,68 @@
+{
+  "source": "Ensembl FTP release 116; Homo sapiens GRCh38; GTF gene features limited to seqnames 1 and 2",
+  "assembly_label": "GRCh38.p14",
+  "ensembl_release": 116,
+  "species_id": 1,
+  "coordinates": "GTF 1-based inclusive; FASTA length streamed from compressed sequence",
+  "fasta": {
+    "1": {
+      "length": 248956422,
+      "header": "1 dna:chromosome chromosome:GRCh38:1:1:248956422:1 REF"
+    },
+    "2": {
+      "length": 242193529,
+      "header": "2 dna:chromosome chromosome:GRCh38:2:1:242193529:1 REF"
+    }
+  },
+  "gene_count": 12795,
+  "chromosome_gene_counts": {
+    "1": 7108,
+    "2": 5687
+  },
+  "gene_id_unique": true,
+  "quality_checks": {
+    "malformed_lines_skipped": 0,
+    "duplicate_gene_ids": 0
+  },
+  "raw_files": [
+    {
+      "name": "chr1.fa.gz",
+      "url": "https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.1.fa.gz",
+      "size_bytes": 69273468,
+      "sha256": "05d4d42ed292962055afb9774a1a29a691d7b285fd85dbf9069c050a273e0d3c"
+    },
+    {
+      "name": "chr2.fa.gz",
+      "url": "https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.2.fa.gz",
+      "size_bytes": 72794281,
+      "sha256": "c101aee8b217f7032d97b45b10c9a6472287375c629c0917f43d764166b774fa"
+    },
+    {
+      "name": "Homo_sapiens.GRCh38.116.gtf.gz",
+      "url": "https://ftp.ensembl.org/pub/release-116/gtf/homo_sapiens/Homo_sapiens.GRCh38.116.gtf.gz",
+      "size_bytes": 141121632,
+      "sha256": "ed992f0eac7197d9627bda618f8f831ba355c95bd5d0796af785387d462828b6"
+    }
+  ],
+  "generated_files": {
+    "genes.tsv": {
+      "rows": 12795,
+      "sha256": "acd082b87ed518145a711470250e36ed16d7c5a3e83ae8311c7ccea856d7482e"
+    },
+    "seed.sql": {
+      "sha256": "df0e80c21f2ab4c4b42294499fb197233c8c69b027d5c4444b3790b84ca8641f"
+    }
+  },
+  "parser_script": {
+    "name": "scripts/build-ensembl-demo.py",
+    "sha256": "4eba158a97f5abe379ea5381951e2e842f0b91446bb5396aaa3615b3826ca46f"
+  },
+  "keyword_examples": {
+    "case_insensitive_hit": "ensg00000233",
+    "matches": 221,
+    "chromosome_1_matches": 121,
+    "no_hit": "NO_SUCH_ENSEMBL_GENE_987654",
+    "literal_percent_matches": 0,
+    "literal_underscore_matches": 163
+  }
+}

@@ -1,0 +1,31 @@
+starter/backend/target/
+starter/backend/.m2repo/
+starter/backend/config/application-local.yml
+starter/frontend/node_modules/
+starter/frontend/dist/
+starter/frontend/.npm-cache/
+solution/backend/target/
+solution/backend/.m2repo/
+solution/backend/config/application-local.yml
+solution/frontend/node_modules/
+solution/frontend/dist/
+solution/frontend/.npm-cache/
+backend/target/
+backend/.m2repo/
+backend/config/application-local.yml
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-cache/
+database/source/raw/
+release/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+
+# Presentation files are kept local.
+*.pptx
+
+# Local teaching validation and delivery records.
+/docs/validation-record.md
+/docs/release-checklist.md

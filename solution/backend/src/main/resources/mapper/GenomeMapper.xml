@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.bioinfo.database.demo.mapper.GenomeMapper">
+
+  <resultMap id="GeneMap" type="org.bioinfo.database.demo.entity.GenomeGene">
+    <id column="gene_id_int_pk" property="gene_id_int_pk"/>
+    <result column="gene_id" property="gene_id"/>
+    <result column="gene_name" property="gene_name"/>
+    <result column="species_id" property="species_id"/>
+    <result column="chrom" property="chrom"/>
+    <result column="start" property="start"/>
+    <result column="end" property="end"/>
+    <result column="strand" property="strand"/>
+    <result column="biotype" property="biotype"/>
+  </resultMap>
+
+  <resultMap id="ChromMap" type="org.bioinfo.database.demo.entity.GenomeChromosome">
+    <id column="chrom" property="chrom"/>
+    <result column="species_id" property="species_id"/>
+    <result column="length" property="length"/>
+    <result column="gene_count" property="gene_count"/>
+  </resultMap>
+
+  <select id="selectChromosomes" resultMap="ChromMap">
+    SELECT c.species_id, c.chrom, c.length, COUNT(g.gene_id_int_pk) AS gene_count
+    FROM chrom_table c
+    LEFT JOIN gene_table g ON g.species_id = c.species_id AND g.chrom = c.chrom
+    WHERE c.species_id = #{speciesId}
+    GROUP BY c.species_id, c.chrom, c.length
+    ORDER BY c.chrom
+  </select>
+
+  <select id="selectGenePage" resultMap="GeneMap">
+    SELECT gene_id_int_pk, gene_id, gene_name, species_id, chrom, `start`, `end`, strand, biotype
+    FROM gene_table
+    WHERE species_id = #{speciesId}
+    <if test="chrom != null">
+      AND chrom = #{chrom}
+    </if>
+    <if test="keyword != null">
+      AND (LOCATE(LOWER(#{keyword}), LOWER(gene_id)) &gt; 0
+           OR LOCATE(LOWER(#{keyword}), LOWER(COALESCE(gene_name, ''))) &gt; 0)
+    </if>
+    ORDER BY gene_id_int_pk
+  </select>
+
+  <select id="selectGeneByPk" resultMap="GeneMap">
+    SELECT gene_id_int_pk, gene_id, gene_name, species_id, chrom, `start`, `end`, strand, biotype
+    FROM gene_table
+    WHERE gene_id_int_pk = #{genePk} AND species_id = #{speciesId}
+  </select>
+
+</mapper>

@@ -1,0 +1,10 @@
+USE bioinfo_database_demo;
+SELECT COUNT(*) AS observed_chromosomes,2 AS expected_chromosomes,SUM((chrom='1' AND length=248956422) OR (chrom='2' AND length=242193529)) AS matching_fasta_lengths,IF(COUNT(*)=2 AND SUM((chrom='1' AND length=248956422) OR (chrom='2' AND length=242193529))=2,'PASS','FAIL') AS fasta_check FROM chrom_table WHERE species_id=1;
+SELECT c.chrom,c.length AS observed_length,CASE c.chrom WHEN '1' THEN 248956422 WHEN '2' THEN 242193529 END AS fasta_expected_length,IF(c.length=CASE c.chrom WHEN '1' THEN 248956422 WHEN '2' THEN 242193529 END,'PASS','FAIL') AS length_check FROM chrom_table c WHERE c.species_id=1 ORDER BY c.chrom;
+SELECT COUNT(*) AS observed_total,12795 AS expected_total,SUM(chrom='1') AS observed_chr1,7108 AS expected_chr1,SUM(chrom='2') AS observed_chr2,5687 AS expected_chr2,IF(COUNT(*)=12795 AND SUM(chrom='1')=7108 AND SUM(chrom='2')=5687,'PASS','FAIL') AS gene_count_check FROM gene_table WHERE species_id=1;
+SELECT SUM(species_id<>1) AS wrong_species,IF(COUNT(*)>0 AND COALESCE(SUM(species_id<>1),0)=0,'PASS','FAIL') AS species_check FROM gene_table;
+SELECT COUNT(*)-COUNT(DISTINCT gene_id) AS duplicate_gene_id_rows,IF(COUNT(*)=COUNT(DISTINCT gene_id),'PASS','FAIL') AS unique_id_check FROM gene_table;
+SELECT COUNT(*) AS orphan_genes,IF(COUNT(*)=0,'PASS','FAIL') AS orphan_check FROM gene_table g LEFT JOIN chrom_table c ON c.species_id=g.species_id AND c.chrom=g.chrom WHERE c.chrom IS NULL;
+SELECT COUNT(*) AS invalid_coordinates,IF(COUNT(*)=0,'PASS','FAIL') AS coordinate_check FROM gene_table g JOIN chrom_table c ON c.species_id=g.species_id AND c.chrom=g.chrom WHERE g.`start`<1 OR g.`end`<g.`start` OR g.`end`>c.length;
+SELECT COUNT(*) AS invalid_strands,IF(COUNT(*)=0,'PASS','FAIL') AS strand_check FROM gene_table WHERE strand NOT IN ('+','-') OR strand IS NULL;
+SELECT gene_id,COUNT(*) AS copies FROM gene_table GROUP BY gene_id HAVING COUNT(*)>1;

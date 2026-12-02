@@ -1,0 +1,38 @@
+{
+  "editions": {
+    "starter": {
+      "expected": {
+        "chromosomeCounts": {
+          "1": 7108,
+          "2": 5687
+        },
+        "total": 12795,
+        "pageSize": 10,
+        "emptyChromosome": "2",
+        "emptyPage": 570,
+        "sampleGenePk": 1
+      }
+    },
+    "solution": {
+      "expected": {
+        "chromosomeCounts": {
+          "1": 7108,
+          "2": 5687
+        },
+        "total": 12795,
+        "pageSize": 10,
+        "emptyChromosome": "2",
+        "emptyPage": 570,
+        "sampleGenePk": 1,
+        "keyword": "ensg00000233",
+        "keywordMatches": 221,
+        "unmatchedKeyword": "NO_SUCH_ENSEMBL_GENE_987654",
+        "wildcardPercentMatches": 0,
+        "wildcardUnderscoreMatches": 163,
+        "combinedKeyword": "ensg00000233",
+        "combinedChromosome": "1",
+        "combinedMatches": 121
+      }
+    }
+  }
+}

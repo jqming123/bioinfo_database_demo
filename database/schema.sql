@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS bioinfo_database_demo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE bioinfo_database_demo;
+CREATE TABLE IF NOT EXISTS chrom_table (species_id INT NOT NULL, chrom VARCHAR(32) NOT NULL, length BIGINT NOT NULL, PRIMARY KEY(species_id,chrom)) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS gene_table (gene_id_int_pk INT NOT NULL, gene_id VARCHAR(128) NOT NULL, gene_name VARCHAR(128) NULL, species_id INT NOT NULL, chrom VARCHAR(32) NOT NULL, `start` BIGINT NOT NULL, `end` BIGINT NOT NULL, strand CHAR(1) NOT NULL, biotype VARCHAR(128) NULL, PRIMARY KEY(gene_id_int_pk), UNIQUE KEY uk_species_gene(species_id,gene_id), KEY idx_species_chrom_pk(species_id,chrom,gene_id_int_pk)) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

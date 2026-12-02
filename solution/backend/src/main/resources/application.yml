@@ -1,0 +1,27 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+  servlet:
+    context-path: /api
+spring:
+  application:
+    name: bioinfo_database_demo
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/bioinfo_database_demo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${BIOINFO_DEMO_DB_USER:bioinfo_demo}
+    password: ${BIOINFO_DEMO_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 5000
+  sql:
+    init:
+      mode: never
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: false
+    default-statement-timeout: 10
+pagehelper:
+  helperDialect: mysql
+  reasonable: false
+  supportMethodsArguments: false

@@ -1,0 +1,6 @@
+# Copy to application-local.yml and set your local password. Never commit the real file.
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/bioinfo_database_demo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: bioinfo_demo
+    password: CHANGE_ME_LOCALLY

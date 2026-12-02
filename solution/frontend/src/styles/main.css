@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f6f7; color: #18303c; font: 15px/1.5 system-ui, sans-serif; }
+.shell { max-width: 1100px; margin: auto; padding: 36px 24px; }
+header { margin-bottom: 24px; }
+h1 { font-size: 36px; line-height: 1.25; margin: 4px 0; font-weight: 700; }
+.eyebrow { color: #147a78; font-weight: 700; letter-spacing: .12em; font-size: 12px; margin: 0; }
+.notice { background: #fff9e8; border: 1px solid #f1daa0; border-radius: 12px; }
+.panel { border-radius: 12px; }
+.filters { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.filter-input { min-width: 220px; }
+.count { color: #536b75; }
+.paging { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+.dialog-card { width: min(560px, 95vw); border-radius: 12px; }
+footer { text-align: center; color: #71858c; margin: 32px; }
