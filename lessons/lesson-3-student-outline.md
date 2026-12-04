@@ -21,7 +21,7 @@
 | 阶段 | 预计时间 | 学习主题 | 随堂操作文件 / 命令 |
 |---|---|---|---|
 | **模块一** | 05 min | 需求拆解：阅读 `keyword` 接口契约与交互规则 | [`docs/api.md`](../docs/api.md), [`lessons/exercises.md`](exercises.md) |
-| **模块二** | 23 min | 后端实战：修改 5 个文件打通 `/api/genome/genes/page?keyword=...` | `GenomeController.java`, `GenomeService.java`, `GenomeServiceImpl.java`, `GenomeMapper.java`, `GenomeMapper.xml` |
+| **模块二** | 23 min | 后端实战：修改 5 个业务文件并同步 2 个测试文件，打通 `/api/genome/genes/page?keyword=...` | `GenomeController.java`, `GenomeService.java`, `GenomeServiceImpl.java`, `GenomeMapper.java`, `GenomeMapper.xml` |
 | **模块三** | 16 min | 前端实战与全栈验收：接入搜索框、浏览器边界测试与脚本验收 | `starter/frontend/src/api/genome.js`, `GenomePage.vue`, `scripts/verify-api.py` |
 | **模块四** | 16 min | Quasar 组件库对比：`starter`（原生 HTML）与 `solution`（Quasar） | `solution/frontend/package.json`, `main.js`, `vite.config.js`, `GenomePage.vue`, `GeneTable.vue`, `GeneDetailDialog.vue` |
 
@@ -55,7 +55,11 @@
      2. **不用 `LIKE` 而用 `LOCATE`**：使用 `LOCATE(LOWER(#{keyword}), ...) > 0` 保证 `%` 和 `_` 只是普通字符而非通配符（且必须用 `#{keyword}` 而不是 `${keyword}`）。
      3. **处理 `NULL` 与 XML 转义**：用 `COALESCE(gene_name, '')` 安全处理缺失基因名；XML 中的大于号统一写作 `&gt;`。
 
-> **后端阶段自检**：保存 5 个文件后**重启 `starter` 后端**，在浏览器地址栏测试：
+### 更新后端测试（重启前）
+
+先按[参考答案的测试修改步骤](answers.md#更新两处后端测试)，给两处旧的 `service.page(...)` 调用补上第五个参数 `null`（不按关键词筛选）。后端启动时会先编译测试，漏改会导致启动失败。
+
+> **后端阶段自检**：保存 5 个业务文件和 2 个测试文件后**重启 `starter` 后端**，在浏览器地址栏测试：
 > - `http://127.0.0.1:8080/api/genome/genes/page?keyword=ENSG00000223972`（应命中 1 条）
 > - `http://127.0.0.1:8080/api/genome/genes/page?keyword=ddx11l1`（忽略大小写命中 `DDX11L1`）
 > - `http://127.0.0.1:8080/api/genome/genes/page?keyword=%25`（`%` 不作通配符，应返回 `totalNumber: 0`）

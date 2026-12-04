@@ -132,6 +132,8 @@
 > - **改了后端代码（`.java` 或 `.xml`）** → **必须重启后端**！Java 是编译型语言，改完文件后必须在运行 `start-backend.py` 的终端按 `Ctrl + C` 停止旧进程，再重新运行 `python scripts/start-backend.py --edition starter` 重新编译启动，浏览器请求才会生效！
 > - **改了前端代码（`.vue` 或 `.js`）** → **无需重启前端**！在编辑器保存文件（`Ctrl + S` / `Cmd + S`）后，Vite 的**模块热更新（HMR）**会自动把改动即时推送到浏览器页面。
 
+先按[参考答案的测试修改步骤](answers.md#更新两处后端测试)，给两处旧的 `service.page(...)` 调用补上第五个参数 `null`（不按关键词筛选）。后端启动时会先编译测试，漏改会导致启动失败。
+
 在后端终端按 `Ctrl + C` 停止并重新运行 `python scripts/start-backend.py --edition starter`，启动完成后在浏览器地址栏直接测试：
 - 测试正常搜索：`http://127.0.0.1:8080/api/genome/genes/page?keyword=ENSG00000223972`（返回 1 条）
 - 测试忽略大小写：`http://127.0.0.1:8080/api/genome/genes/page?keyword=ddx11l1`（命中 `DDX11L1`）

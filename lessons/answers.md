@@ -4,7 +4,7 @@
 
 ## 可整文件替换的答案
 
-以下 6 个代码块均为完整文件。复制到对应的 starter 路径即可；不要把 Markdown 围栏复制到源码中。完成前 5 个后端文件后，停止旧后端并在根目录运行 `python scripts/start-backend.py --edition starter`；前端保存后由 Vite 热更新。
+以下 6 个代码块均为完整文件。复制到对应的 starter 路径即可；不要把 Markdown 围栏复制到源码中。完成前 5 个后端业务文件并[更新两处后端测试](#更新两处后端测试)后，停止旧后端并在根目录运行 `python scripts/start-backend.py --edition starter`；前端保存后由 Vite 热更新。
 
 ### 1. `starter/backend/src/main/java/org/bioinfo/database/demo/controller/GenomeController.java`
 
@@ -385,6 +385,13 @@ onMounted(init)
 ```
 
 保持改好的 starter 后端运行，用 `python scripts/verify-api.py --edition solution` 按关键词功能标准验收。切换 solution 前端前先停止 starter 前端，两版共用 5173 端口。
+
+## 更新两处后端测试
+
+替换前 5 个后端业务文件后、重启前，在 `starter/backend/src/test/java/org/bioinfo/database/demo/` 下同步更新两处调用。原有测试都不传关键词，第五个参数用 `null`。启动后端时 Maven 会先编译测试，因此这一步不能跳过。
+
+- [`GenomeControllerWebTest.java`](../starter/backend/src/test/java/org/bioinfo/database/demo/controller/GenomeControllerWebTest.java)：把分页调用改为 `when(service.page(1, "1", 2, 5, null))`。
+- [`GenomeServiceImplTest.java`](../starter/backend/src/test/java/org/bioinfo/database/demo/service/GenomeServiceImplTest.java)：把分页调用改为 `() -> service.page(1, "1", 1, 101, null)`。
 
 ## `solution` 版前端：使用 Quasar 组件库的完整代码对照
 
